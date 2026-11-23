@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["poplar-sys", "poplar", "poplar-tools", "poplar-testkit"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+authors = ["p4r4d0xb0x"]
+repository = "https://github.com/p4r4d0xb0x/graphcore-sdk"
+keywords = ["graphcore", "ipu", "poplar", "poplibs", "ffi"]
+categories = ["api-bindings", "external-ffi-bindings", "hardware-support"]
+# Publishable metadata (required by `cargo package --workspace` for path dependencies). Release
+# 0.1.0 is distributed as `.crate` archives in dist/crates/ and is not published to crates.io.
+publish = true
+
+[workspace.dependencies]
+poplar-sys = { path = "poplar-sys", version = "=0.1.0" }
+poplar = { path = "poplar", version = "=0.1.0" }

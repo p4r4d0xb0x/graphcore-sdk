@@ -1,0 +1,24 @@
+[package]
+name = "poplar"
+description = "Safe Rust API for the Graphcore Poplar SDK 3.3.0: graphs, programs, engines and PopLibs"
+readme = "README.md"
+documentation = "https://github.com/p4r4d0xb0x/graphcore-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+poplar-sys.workspace = true
+
+[features]
+# IPUModel / CPU / simulator / offline Target::create* (feature-gated; default off; never used by tests or tools).
+non-ipu-targets = []
+# IPU integration tests only; run them through scripts/run_ipu_tests.sh.
+ipu-tests = []

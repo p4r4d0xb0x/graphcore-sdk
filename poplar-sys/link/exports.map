@@ -1,0 +1,6 @@
+# Export nothing from the final executable. libpoplar/libpva ship their own copies of the
+# cxx runtime (rust::cxxbridge1::*) and C++ template instances; if the executable exported
+# its copies, the shared libraries would bind to them at run time (see DEC-261120-rust-poplar-wrapper-b751).
+{
+  local: *;
+};

@@ -1,0 +1,28 @@
+[package]
+name = "poplar-sys"
+description = "Raw cxx bridge and C++ shim for the Graphcore Poplar SDK 3.3.0 (Poplar and PopLibs)"
+readme = "README.md"
+documentation = "https://github.com/p4r4d0xb0x/graphcore-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+build = "build.rs"
+# Native library this crate links (libpoplar and the PopLibs libraries). Dependent build scripts
+# receive DEP_POPLAR_ROOT, DEP_POPLAR_LIB_DIR and DEP_POPLAR_EXPORTS_MAP.
+links = "poplar"
+
+[features]
+# IPUModel / CPU / simulator targets. Off by default; never used by tests or tools.
+non-ipu-targets = []
+
+[dependencies]
+cxx = "=1.0.205"
+
+[build-dependencies]
+cxx-build = "=1.0.205"

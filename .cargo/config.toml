@@ -1,0 +1,8 @@
+# Workspace build settings for the shared IPU host.
+#
+# The Poplar link flags (rpath and the empty-export version script) are no longer configured here:
+# poplar-sys/build.rs emits them for its own targets and publishes them as `links` metadata, and the
+# build scripts of `poplar` and `poplar-tools` apply them to their executables. See README.md.
+[build]
+# Bounded parallelism: the C++ shim translation units are large and the host has a memory cgroup.
+jobs = 4

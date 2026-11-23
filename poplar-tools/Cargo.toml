@@ -1,0 +1,20 @@
+[package]
+name = "poplar-tools"
+description = "Host-side Poplar SDK utilities (target metadata, profile graph summary) built on the poplar crate"
+readme = "README.md"
+documentation = "https://github.com/p4r4d0xb0x/graphcore-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+poplar.workspace = true
+# Direct dependency only so that build.rs receives the DEP_POPLAR_* link metadata.
+poplar-sys.workspace = true
