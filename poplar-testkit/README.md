@@ -1,6 +1,7 @@
 # poplar-testkit
 
-IPU reservation helpers for running Poplar tests on a shared IPU host. No dependency on the Poplar
+IPU reservation helpers for running Poplar tests on a shared IPU host. Workspace-internal, not
+published to crates.io. No dependency on the Poplar
 SDK at build time; it shells out to `gc-monitor`, `gc-info` and `timeout` at run time.
 
 ## `ipu-guard`

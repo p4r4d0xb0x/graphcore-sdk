@@ -8,7 +8,7 @@
 //! # Requirements
 //!
 //! - Poplar SDK **3.3.0** installed (default root `/opt/poplar`, or `$POPLAR_SDK_ENABLED` as set by
-//!   the SDK's `enable.sh`). The `poplar-sys` build script checks `popc --version`.
+//!   the SDK's `enable.sh`). The `graphcore-poplar-sys` build script checks `popc --version`.
 //! - A Graphcore IPU (developed and tested on Bow IPUs) for compiling and running graphs.
 //! - Executables that link Poplar need two linker flags (an rpath to the SDK and an empty-export
 //!   version script). Inside this workspace the build scripts add them automatically; see the

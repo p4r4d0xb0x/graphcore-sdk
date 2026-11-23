@@ -2,7 +2,7 @@
 //!
 //! This crate contains only the bridge declarations and a thin C++ shim (`shim/*.{h,cc}`) that
 //! adapts overloads, default arguments, templates and callbacks to what `cxx` can express. Use the
-//! safe [`poplar`](https://github.com/p4r4d0xb0x/graphcore-sdk) crate instead of calling these
+//! safe [`graphcore-poplar`](https://docs.rs/graphcore-poplar) crate (library `poplar`) instead of calling these
 //! functions directly.
 //!
 //! # Layout

@@ -1,6 +1,7 @@
 # poplar-tools
 
-Host-side Poplar SDK 3.3.0 utilities built on the [`poplar`](../poplar/README.md) crate. None of
+Host-side Poplar SDK 3.3.0 utilities built on the `graphcore-poplar` crate
+(library `poplar`). Workspace-internal, not published to crates.io. None of
 them attaches a device or compiles a graph.
 
 | Binary | Usage | Output |

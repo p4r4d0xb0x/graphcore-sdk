@@ -1,8 +1,17 @@
-# poplar
+# graphcore-poplar
 
 Safe Rust API for the **Graphcore Poplar SDK 3.3.0**: devices and targets, graphs and tensors,
 control programs, engines, typed elements, and the PopLibs libraries `popops`, `poplin`, `popnn`,
-`poprand`, `poputil` and `popsparse`. Built on [`poplar-sys`](../poplar-sys/README.md).
+`poprand`, `poputil` and `popsparse`. Built on
+[`graphcore-poplar-sys`](https://crates.io/crates/graphcore-poplar-sys).
+
+```toml
+[dependencies]
+graphcore-poplar = "0.1"   # imported as `poplar`
+```
+
+Requires the Poplar SDK 3.3.0 (`$POPLAR_SDK_ENABLED` or `/opt/poplar`) at build time and a
+Graphcore IPU to run graphs.
 
 ## Example
 
@@ -61,9 +70,12 @@ fn main() -> Result<(), poplar::Error> {
 
 ## Linking
 
-Executables need `-Wl,-rpath,<sdk>/lib` and the empty-export version script from `poplar-sys`.
-This crate's `build.rs` applies both to its own tests and examples; downstream binaries must do the
-same (see the repository README, "Link flags").
+Executables need `-Wl,-rpath,<sdk>/lib` and the empty-export version script from
+`graphcore-poplar-sys`. This crate's `build.rs` applies both to its own tests and examples.
+Downstream binaries must do the same: add
+`poplar-sys = { package = "graphcore-poplar-sys", version = "0.1" }` and forward
+`DEP_POPLAR_LIB_DIR` / `DEP_POPLAR_EXPORTS_MAP` from `build.rs` (see the `graphcore-poplar-sys`
+README).
 
 ## License
 

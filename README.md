@@ -8,26 +8,43 @@ The authoritative API surface is the installed SDK header set (`<sdk>/include`).
 declaration of the seven libraries is tracked in [`api-manifest.d/`](api-manifest.d/README.md) and is
 either wrapped or excluded with a recorded reason.
 
-> **Status:** 0.1.0. Not published to crates.io. Built and unit-tested on the reference host
+> **Status:** 0.1.0, published on crates.io as
+> [`graphcore-poplar`](https://crates.io/crates/graphcore-poplar) and
+> [`graphcore-poplar-sys`](https://crates.io/crates/graphcore-poplar-sys). The GitHub repository
+> is private; the published crate sources on crates.io are public. Built and unit-tested on the reference host
 > (Poplar SDK 3.3.0, gcc 9.4, glibc 2.31, Rust 1.100). The IPU integration tests in
 > `poplar/tests/` compile (`--features ipu-tests --tests --no-run`); this release does not claim that
 > every one of them has passed on hardware.
 
 ## Crates
 
-| Crate | Path | Purpose |
-|---|---|---|
-| `poplar-sys` | [`poplar-sys/`](poplar-sys/README.md) | Raw cxx bridge, C++ shim (`shim/*.{h,cc}`), build script, link policy (`link/exports.map`). |
-| `poplar` | [`poplar/`](poplar/README.md) | Safe Rust API: devices, graphs, tensors, programs, engines, typed elements, and every PopLibs library. |
-| `poplar-tools` | [`poplar-tools/`](poplar-tools/README.md) | Host tools `target_info`, `all_targets`, `graph_summary`. |
-| `poplar-testkit` | [`poplar-testkit/`](poplar-testkit/README.md) | IPU reservation helpers and the `ipu-guard` runner used by the IPU tests. |
+| Package (crates.io) | Library name | Path | Purpose |
+|---|---|---|---|
+| `graphcore-poplar-sys` | `poplar_sys` | [`poplar-sys/`](poplar-sys/README.md) | Raw cxx bridge, C++ shim (`shim/*.{h,cc}`), build script, link policy (`link/exports.map`). |
+| `graphcore-poplar` | `poplar` | [`poplar/`](poplar/README.md) | Safe Rust API: devices, graphs, tensors, programs, engines, typed elements, and every PopLibs library. |
+| `poplar-tools` (not published) | `poplar_tools` | [`poplar-tools/`](poplar-tools/README.md) | Host tools `target_info`, `all_targets`, `graph_summary`. |
+| `poplar-testkit` (not published) | `poplar_testkit` | [`poplar-testkit/`](poplar-testkit/README.md) | IPU reservation helpers and the `ipu-guard` runner used by the IPU tests. |
+
+The package names carry a `graphcore-` prefix because `poplar` is taken on crates.io; the library
+names are unchanged, so code writes `use poplar::...` and `use poplar_sys::...`.
+
+## Install
+
+```toml
+[dependencies]
+graphcore-poplar = "0.1"
+```
+
+The library is imported as `poplar`. To rename the dependency key as well, write
+`poplar = { package = "graphcore-poplar", version = "0.1" }`. Executables also need the link flags
+below.
 
 Other directories:
 
 - `api-manifest.d/`: per-library API coverage manifest, maintained by `scripts/api_coverage.py`.
 - `codelets/`: device-side vertex sources (C++, compiled by `popc` with `scripts/build_codelets.sh`).
 - `scripts/`: `run_ipu_tests.sh`, `build_codelets.sh`, `api_coverage.py`, `gen_target_getters.sh`.
-- `dist/crates/`: the `cargo package` archives of this release (see [Packaging](#packaging)).
+- `dist/crates/`: the two published `.crate` archives of this release (see [Packaging](#packaging)).
 
 ## Requirements
 
@@ -74,7 +91,8 @@ own executables. (`cargo:rustc-link-arg` from a dependency never reaches another
 executables, which is why each package forwards them.)
 
 **Downstream crates** that build an executable linking `poplar` must do the same. Either add a
-direct dependency on `poplar-sys` (same version as `poplar`) and this `build.rs`:
+direct dependency on the sys crate (same version as `graphcore-poplar`), for example
+`poplar-sys = { package = "graphcore-poplar-sys", version = "0.1" }`, and this `build.rs`:
 
 ```rust
 // build.rs
@@ -133,16 +151,16 @@ fn main() -> Result<(), poplar::Error> {
 ```
 
 Running this attaches a physical IPU. On a shared host, run it under `ipu-guard` (see
-[Safety](#safety-on-a-shared-ipu-host)). Host-only examples: `cargo run --release -p poplar
+[Safety](#safety-on-a-shared-ipu-host)). Host-only examples: `cargo run --release -p graphcore-poplar
 --example device_count` and the `poplar-tools` binaries, which never attach a device.
 
 ## Features
 
 | Crate | Feature | Default | Effect |
 |---|---|---|---|
-| `poplar` | `non-ipu-targets` | off | IPUModel, CPU and simulator devices and offline `Target::create*` constructors. No test or tool uses them. |
-| `poplar` | `ipu-tests` | off | Compiles the IPU integration tests in `poplar/tests/`. They are `#[ignore]`d and must be run through `scripts/run_ipu_tests.sh`. |
-| `poplar-sys` | `non-ipu-targets` | off | Reserved; the bridge declarations are not gated. |
+| `graphcore-poplar` | `non-ipu-targets` | off | IPUModel, CPU and simulator devices and offline `Target::create*` constructors. No test or tool uses them. |
+| `graphcore-poplar` | `ipu-tests` | off | Compiles the IPU integration tests in `poplar/tests/`. They are `#[ignore]`d and must be run through `scripts/run_ipu_tests.sh`. |
+| `graphcore-poplar-sys` | `non-ipu-targets` | off | Reserved; the bridge declarations are not gated. |
 
 ## API coverage
 
@@ -201,18 +219,21 @@ Out of scope: PopTorch, PopART, Python bindings, and the SDK libraries `pva`, `p
 
 ## Packaging
 
-The crates carry complete crates.io metadata, but release 0.1.0 is packaged, not published:
+Only the two library crates are published; `poplar-tools` and `poplar-testkit` are
+`publish = false`.
 
 ```sh
-cargo package --locked --workspace
+cargo package --locked -p graphcore-poplar-sys -p graphcore-poplar
 ```
 
-The archives of this release are in `dist/crates/` with `SHA256SUMS`:
+The archives published to crates.io are kept in `dist/crates/` with `SHA256SUMS`:
 
-- `dist/crates/poplar-sys-0.1.0.crate`
-- `dist/crates/poplar-0.1.0.crate`
-- `dist/crates/poplar-tools-0.1.0.crate`
-- `dist/crates/poplar-testkit-0.1.0.crate`
+- `dist/crates/graphcore-poplar-sys-0.1.0.crate`
+- `dist/crates/graphcore-poplar-0.1.0.crate`
+
+docs.rs has no Poplar SDK. When `DOCS_RS` is set, the build scripts skip the SDK check, the C++
+shim compile and all link directives, so rustdoc builds from the Rust sources alone. A crate built
+that way cannot be linked or run.
 
 ## Documentation
 
@@ -220,6 +241,8 @@ The archives of this release are in `dist/crates/` with `SHA256SUMS`:
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps --workspace --open
 ```
 
+API documentation: [docs.rs/graphcore-poplar](https://docs.rs/graphcore-poplar),
+[docs.rs/graphcore-poplar-sys](https://docs.rs/graphcore-poplar-sys).
 Contributor notes on ownership and bridge rules: [`poplar/CORE_INTERFACES.md`](poplar/CORE_INTERFACES.md).
 Changes: [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -1,9 +1,15 @@
-# poplar-sys
+# graphcore-poplar-sys
 
 Raw [`cxx`](https://cxx.rs) bridge and C++ shim for the **Graphcore Poplar SDK 3.3.0** (Poplar and
 the PopLibs libraries `popops`, `poplin`, `popnn`, `poprand`, `poputil`, `popsparse`).
 
-Most users want the safe [`poplar`](../poplar/README.md) crate instead.
+Package `graphcore-poplar-sys`, library name `poplar_sys`. Most users want the safe
+[`graphcore-poplar`](https://crates.io/crates/graphcore-poplar) crate instead.
+
+```toml
+[dependencies]
+poplar-sys = { package = "graphcore-poplar-sys", version = "0.1" }
+```
 
 ## Contents
 
@@ -33,8 +39,26 @@ Most users want the safe [`poplar`](../poplar/README.md) crate instead.
 | `DEP_POPLAR_LIB_DIR` | `<sdk>/lib` |
 | `DEP_POPLAR_EXPORTS_MAP` | absolute path of `link/exports.map` |
 
-A crate that builds executables linking Poplar must forward the two flags; see the repository
-README, "Link flags", for the reason and a ready-made `build.rs`.
+A crate that builds executables linking Poplar must forward the two flags from its own build
+script:
+
+```rust
+// build.rs
+fn main() {
+    let lib_dir = std::env::var("DEP_POPLAR_LIB_DIR").expect("set by graphcore-poplar-sys");
+    let exports_map = std::env::var("DEP_POPLAR_EXPORTS_MAP").expect("set by graphcore-poplar-sys");
+    println!("cargo:rustc-link-arg=-Wl,-rpath,{lib_dir}");
+    println!("cargo:rustc-link-arg=-Wl,--version-script={exports_map}");
+}
+```
+
+The version script keeps the executable from exporting its copy of the `rust::cxxbridge1` runtime,
+which `libpva.so` also defines; exported copies corrupt the heap at run time.
+
+## docs.rs
+
+When `DOCS_RS` is set the build script returns immediately: no SDK check, no C++ compile, no link
+directives. That only serves documentation builds.
 
 ## Errors
 

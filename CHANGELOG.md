@@ -6,7 +6,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [0.1.0] - 2026-11-23
 
-First packaged release of the Rust bindings for the Graphcore Poplar SDK 3.3.0.
+First release of the Rust bindings for the Graphcore Poplar SDK 3.3.0, published on crates.io as
+`graphcore-poplar` and `graphcore-poplar-sys`:
+
+```toml
+[dependencies]
+graphcore-poplar = "0.1"
+```
 
 ### Added
 
@@ -29,3 +35,8 @@ First packaged release of the Rust bindings for the Graphcore Poplar SDK 3.3.0.
   scripts, so no absolute path is needed in `.cargo/config.toml`.
 - `POPLAR_TESTKIT_COMPILE_SLOT_DIR` overrides the compile-slot lock directory (default unchanged).
 - Dual license MIT OR Apache-2.0, crate metadata, per-crate READMEs and API documentation.
+- Package names `graphcore-poplar-sys` and `graphcore-poplar` (`poplar` is taken on crates.io);
+  library names stay `poplar_sys` and `poplar`. `poplar-tools` and `poplar-testkit` are
+  `publish = false`.
+- `DOCS_RS` builds skip the SDK check, the C++ shim compile and linking, so docs.rs can render the
+  documentation without the Poplar SDK.
