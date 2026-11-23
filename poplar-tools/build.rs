@@ -2,6 +2,11 @@
 //! package's own executables (binaries, tests and examples). See README.md, "Link flags".
 
 fn main() {
+    println!("cargo:rerun-if-env-changed=DOCS_RS");
+    // docs.rs builds documentation only; poplar-sys publishes no link metadata there.
+    if std::env::var_os("DOCS_RS").is_some() {
+        return;
+    }
     let lib_dir = std::env::var("DEP_POPLAR_LIB_DIR")
         .expect("DEP_POPLAR_LIB_DIR is set by the poplar-sys build script");
     let exports_map = std::env::var("DEP_POPLAR_EXPORTS_MAP")

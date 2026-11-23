@@ -10,6 +10,12 @@ const POPLAR_LIBS: [&str; 7] = [
 
 fn main() {
     println!("cargo:rerun-if-env-changed=POPLAR_SDK_ENABLED");
+    println!("cargo:rerun-if-env-changed=DOCS_RS");
+    // docs.rs has no Poplar SDK. rustdoc only needs the Rust side of the bridges, so the SDK check,
+    // the C++ shim compile and all link directives are skipped there.
+    if std::env::var_os("DOCS_RS").is_some() {
+        return;
+    }
     println!("cargo:rerun-if-changed=src/lib.rs");
 
     let root = PathBuf::from(
@@ -34,6 +40,9 @@ fn main() {
         println!("cargo:rerun-if-changed={}", path.display());
     }
 
+    // Generated headers keep the `poplar-sys/...` include prefix used by shim/*.cc, independent of
+    // the package name (`graphcore-poplar-sys`), which cxx-build would use by default.
+    cxx_build::CFG.include_prefix = "poplar-sys";
     let mut build = cxx_build::bridges(&bridges);
     build.std("c++17").include(&include).include("shim");
     for shim in &shims {

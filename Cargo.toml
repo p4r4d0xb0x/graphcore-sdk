@@ -11,10 +11,10 @@ authors = ["p4r4d0xb0x"]
 repository = "https://github.com/p4r4d0xb0x/graphcore-sdk"
 keywords = ["graphcore", "ipu", "poplar", "poplibs", "ffi"]
 categories = ["api-bindings", "external-ffi-bindings", "hardware-support"]
-# Publishable metadata (required by `cargo package --workspace` for path dependencies). Release
-# 0.1.0 is distributed as `.crate` archives in dist/crates/ and is not published to crates.io.
-publish = true
+# `publish` is set per package: only graphcore-poplar-sys and graphcore-poplar are published to
+# crates.io; poplar-tools and poplar-testkit are `publish = false`.
 
 [workspace.dependencies]
-poplar-sys = { path = "poplar-sys", version = "=0.1.0" }
-poplar = { path = "poplar", version = "=0.1.0" }
+# Dependency keys keep the code-facing names; the crates.io package names are graphcore-poplar*.
+poplar-sys = { package = "graphcore-poplar-sys", path = "poplar-sys", version = "0.1.0" }
+poplar = { package = "graphcore-poplar", path = "poplar", version = "0.1.0" }

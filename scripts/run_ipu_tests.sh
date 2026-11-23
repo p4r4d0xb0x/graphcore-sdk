@@ -25,7 +25,7 @@ set -u
 cd "$ROOT"
 cargo build --locked --release -p poplar-testkit --bin ipu-guard
 # rule 6: exactly one test binary is built and run; no concurrent IPU jobs from this script.
-BIN_REL=$(cargo test --locked --release -p poplar --features ipu-tests --test "$TARGET" --no-run 2>&1 \
+BIN_REL=$(cargo test --locked --release -p graphcore-poplar --features ipu-tests --test "$TARGET" --no-run 2>&1 \
   | sed -n 's/.*Executable .*(\(target\/[^)]*\)).*/\1/p' | tail -1)
 if [[ -z "$BIN_REL" ]]; then
   echo "run_ipu_tests: test binary not found for $TARGET" >&2

@@ -136,6 +136,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
+name = "graphcore-poplar"
+version = "0.1.0"
+dependencies = [
+ "graphcore-poplar-sys",
+]
+
+[[package]]
+name = "graphcore-poplar-sys"
+version = "0.1.0"
+dependencies = [
+ "cxx",
+ "cxx-build",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.17.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -161,21 +176,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "poplar"
-version = "0.1.0"
-dependencies = [
- "poplar-sys",
-]
-
-[[package]]
-name = "poplar-sys"
-version = "0.1.0"
-dependencies = [
- "cxx",
- "cxx-build",
-]
-
-[[package]]
 name = "poplar-testkit"
 version = "0.1.0"
 
@@ -183,8 +183,8 @@ version = "0.1.0"
 name = "poplar-tools"
 version = "0.1.0"
 dependencies = [
- "poplar",
- "poplar-sys",
+ "graphcore-poplar",
+ "graphcore-poplar-sys",
 ]
 
 [[package]]

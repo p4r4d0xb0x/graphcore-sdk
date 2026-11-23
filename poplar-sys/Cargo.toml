@@ -1,8 +1,8 @@
 [package]
-name = "poplar-sys"
+name = "graphcore-poplar-sys"
 description = "Raw cxx bridge and C++ shim for the Graphcore Poplar SDK 3.3.0 (Poplar and PopLibs)"
 readme = "README.md"
-documentation = "https://github.com/p4r4d0xb0x/graphcore-sdk"
+documentation = "https://docs.rs/graphcore-poplar-sys"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,11 +11,19 @@ authors.workspace = true
 repository.workspace = true
 keywords.workspace = true
 categories.workspace = true
-publish.workspace = true
+publish = true
 build = "build.rs"
 # Native library this crate links (libpoplar and the PopLibs libraries). Dependent build scripts
 # receive DEP_POPLAR_ROOT, DEP_POPLAR_LIB_DIR and DEP_POPLAR_EXPORTS_MAP.
 links = "poplar"
+
+[lib]
+# Code-facing crate name (`use poplar_sys::...`); the package is published as graphcore-poplar-sys.
+name = "poplar_sys"
+
+[package.metadata.docs.rs]
+# docs.rs has no Poplar SDK: build.rs skips the SDK check, the C++ shim and linking when DOCS_RS is set.
+targets = ["x86_64-unknown-linux-gnu"]
 
 [features]
 # IPUModel / CPU / simulator targets. Off by default; never used by tests or tools.
